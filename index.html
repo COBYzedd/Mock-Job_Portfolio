@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC DEV - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/index.min.js"></script>
+    <!-- Mammoth.js for DOCX to HTML conversion -->
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
+    <script>
+        // Initialize EmailJS
+        emailjs.init("YOUR_EMAILJS_PUBLIC_KEY"); // Replace with your actual EmailJS public key
+    </script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'dark': '#0f172a',
+                        'dark-secondary': '#1e293b',
+                        'dark-tertiary': '#334155',
+                        'gold': '#fbbf24',
+                        'gold-dark': '#f59e0b',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-dark/95 backdrop-blur-lg z-50 transition-all duration-300 border-b-2 border-gold">
+        <div class="max-w-6xl mx-auto px-5 flex justify-between items-center h-16">
+            <div class="nav-logo">
+                <a href="#home" class="text-2xl font-black text-gold hover:text-gold-dark transition-all duration-300 hover:scale-110 tracking-wider" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">PC Dev</a>
+            </div>
+            <ul class="hidden md:flex space-x-8">
+                <li><a href="#home" class="nav-link text-slate-200 hover:text-gold font-semibold transition-all duration-300 uppercase tracking-wide text-sm relative group">Home</a></li>
+                <li><a href="#about" class="nav-link text-slate-200 hover:text-gold font-semibold transition-all duration-300 uppercase tracking-wide text-sm relative group">About</a></li>
+                <li><a href="#skills" class="nav-link text-slate-200 hover:text-gold font-semibold transition-all duration-300 uppercase tracking-wide text-sm relative group">Skills</a></li>
+                <li><a href="#projects" class="nav-link text-slate-200 hover:text-gold font-semibold transition-all duration-300 uppercase tracking-wide text-sm relative group">Projects</a></li>
+                <li><a href="#certifications" class="nav-link text-slate-200 hover:text-gold font-semibold transition-all duration-300 uppercase tracking-wide text-sm relative group">Certifications</a></li>
+                <li><a href="#letters" class="nav-link text-slate-200 hover:text-gold font-semibold transition-all duration-300 uppercase tracking-wide text-sm relative group">Letters</a></li>
+                <li><a href="#contact" class="nav-link text-slate-200 hover:text-gold font-semibold transition-all duration-300 uppercase tracking-wide text-sm relative group">Contact</a></li>
+            </ul>
+            <div class="hamburger md:hidden flex flex-col cursor-pointer">
+                <span class="w-6 h-0.5 bg-gold mb-1 transition-all duration-300"></span>
+                <span class="w-6 h-0.5 bg-gold mb-1 transition-all duration-300"></span>
+                <span class="w-6 h-0.5 bg-gold transition-all duration-300"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center relative overflow-hidden">
+        <!-- Background Image with Fade Effect -->
+        <div class="absolute inset-0 bg-gradient-to-br from-dark via-dark-secondary to-dark-tertiary">
+            <div class="absolute inset-0 opacity-100 bg-center bg-cover bg-no-repeat" style="background-image: url('CedieMe.jpg'); filter: blur(1px);"></div>
+            <div class="absolute inset-0 bg-gradient-to-br from-dark/90 via-dark-secondary/85 to-dark-tertiary/90"></div>
+            <div class="absolute inset-0 bg-gradient-to-br from-gold/5 via-transparent to-gold/10"></div>
+        </div>
+        <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-16 items-center relative z-10">
+            <div class="space-y-6 animate-fade-in-left">
+                <h1 class="text-5xl md:text-6xl font-black leading-tight">
+                    Hi, I'm <span class="text-gold relative" style="text-shadow: 0 0 20px rgba(251, 191, 36, 0.5);">Paul Cedrick Paz</span>
+                </h1>
+                <h2 class="text-2xl md:text-3xl font-semibold text-slate-300 uppercase tracking-wider">Full Stack Developer & UI/UX Designer & CSS Instructor</h2>
+                <p class="text-xl text-slate-400 font-medium leading-relaxed">
+                    I create beautiful, functional, and user-centered digital experiences that make a difference.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#projects" class="bg-gradient-to-r from-gold to-gold-dark text-dark font-bold px-8 py-4 rounded-full uppercase tracking-wide hover:from-gold-dark hover:to-orange-600 transform hover:-translate-y-1 transition-all duration-300 shadow-lg hover:shadow-gold/40 flex items-center justify-center gap-2">
+                        View My Work
+                    </a>
+                    <a href="#contact" class="border-2 border-gold text-gold font-semibold px-8 py-4 rounded-full uppercase tracking-wide hover:bg-gold hover:text-dark transform hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2">
+                        Get In Touch
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <div class="w-5 h-5 border-r-2 border-b-2 border-gold transform rotate-45" style="box-shadow: 0 0 10px rgba(251, 191, 36, 0.5);"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-dark-secondary">
+        <div class="max-w-6xl mx-auto px-5">
+            <h2 class="text-4xl md:text-5xl font-black text-gold text-center mb-12 uppercase tracking-wider relative" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+                About Me
+                <div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2 w-20 h-1 bg-gradient-to-r from-gold to-gold-dark rounded-full" style="box-shadow: 0 0 10px rgba(251, 191, 36, 0.5);"></div>
+            </h2>
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="space-y-6">
+                    <p class="text-xl text-slate-300 font-medium leading-relaxed">
+                        I'm a passionate full-stack developer with over 5 years of experience creating 
+                        digital solutions that bridge the gap between design and functionality. I specialize 
+                        in modern web technologies and have a keen eye for detail.
+                    </p>
+                    <p class="text-xl text-slate-300 font-medium leading-relaxed">
+                        When I'm not coding, you can find me exploring new technologies, contributing to 
+                        open-source projects, or enjoying a good cup of coffee while sketching out new ideas.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                        <div class="text-center p-8 bg-gradient-to-br from-dark-tertiary to-slate-600 rounded-2xl border-2 border-gold hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl hover:shadow-gold/20">
+                            <h3 class="text-4xl font-black text-gold mb-2" style="text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);">3</h3>
+                            <p class="text-slate-200 font-semibold uppercase tracking-wide">Projects Completed</p>
+                        </div>
+                        <div class="text-center p-8 bg-gradient-to-br from-dark-tertiary to-slate-600 rounded-2xl border-2 border-gold hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl hover:shadow-gold/20">
+                            <h3 class="text-4xl font-black text-gold mb-2" style="text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);">4</h3>
+                            <p class="text-slate-200 font-semibold uppercase tracking-wide">Years Experience</p>
+                        </div>
+                        <div class="text-center p-8 bg-gradient-to-br from-dark-tertiary to-slate-600 rounded-2xl border-2 border-gold hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl hover:shadow-gold/20">
+                            <h3 class="text-4xl font-black text-gold mb-2" style="text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);">%</h3>
+                            <p class="text-slate-200 font-semibold uppercase tracking-wide">Client Satisfaction</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <div class="w-80 h-80 bg-gradient-to-br from-dark via-dark-secondary to-dark-tertiary rounded-3xl flex items-center justify-center text-5xl text-gold border-4 border-gold shadow-2xl" style="box-shadow: 0 20px 40px rgba(0,0,0,0.3), inset 0 0 30px rgba(251, 191, 36, 0.1);">
+                        <i class="fas fa-code"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 bg-dark">
+        <div class="max-w-6xl mx-auto px-5">
+            <h2 class="text-4xl md:text-5xl font-black text-gold text-center mb-12 uppercase tracking-wider relative" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+                Skills & Technologies
+                <div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2 w-20 h-1 bg-gradient-to-r from-gold to-gold-dark rounded-full" style="box-shadow: 0 0 10px rgba(251, 191, 36, 0.5);"></div>
+            </h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-dark-secondary to-dark-tertiary p-8 rounded-3xl text-center border-2 border-gold hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl hover:shadow-gold/20">
+                    <h3 class="text-2xl font-black text-gold mb-8 uppercase tracking-wide" style="text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);">Frontend</h3>
+                    <div class="flex flex-wrap gap-3 justify-center">
+                        <span class="bg-gradient-to-r from-gold to-gold-dark text-dark px-4 py-2 rounded-full text-sm font-bold uppercase tracking-wide shadow-lg hover:scale-110 hover:rotate-1 transition-all duration-300">HTML</span>
+                        <span class="bg-gradient-to-r from-gold to-gold-dark text-dark px-4 py-2 rounded-full text-sm font-bold uppercase tracking-wide shadow-lg hover:scale-110 hover:rotate-1 transition-all duration-300">JavaScript</span>
+                        <span class="bg-gradient-to-r from-gold to-gold-dark text-dark px-4 py-2 rounded-full text-sm font-bold uppercase tracking-wide shadow-lg hover:scale-110 hover:rotate-1 transition-all duration-300">Tailwind CSS</span>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-dark-secondary to-dark-tertiary p-8 rounded-3xl text-center border-2 border-gold hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl hover:shadow-gold/20">
+                    <h3 class="text-2xl font-black text-gold mb-8 uppercase tracking-wide" style="text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);">Backend</h3>
+                    <div class="flex flex-wrap gap-3 justify-center">
+                        <span class="bg-gradient-to-r from-gold to-gold-dark text-dark px-4 py-2 rounded-full text-sm font-bold uppercase tracking-wide shadow-lg hover:scale-110 hover:rotate-1 transition-all duration-300">Java</span>
+                        <span class="bg-gradient-to-r from-gold to-gold-dark text-dark px-4 py-2 rounded-full text-sm font-bold uppercase tracking-wide shadow-lg hover:scale-110 hover:rotate-1 transition-all duration-300">PHP</span>
+                        <span class="bg-gradient-to-r from-gold to-gold-dark text-dark px-4 py-2 rounded-full text-sm font-bold uppercase tracking-wide shadow-lg hover:scale-110 hover:rotate-1 transition-all duration-300">SQL</span>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-dark-secondary to-dark-tertiary p-8 rounded-3xl text-center border-2 border-gold hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl hover:shadow-gold/20">
+                    <h3 class="text-2xl font-black text-gold mb-8 uppercase tracking-wide" style="text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);">Tools & Others</h3>
+                    <div class="flex flex-wrap gap-3 justify-center">
+                        <span class="bg-gradient-to-r from-gold to-gold-dark text-dark px-4 py-2 rounded-full text-sm font-bold uppercase tracking-wide shadow-lg hover:scale-110 hover:rotate-1 transition-all duration-300">Git</span>
+                        <span class="bg-gradient-to-r from-gold to-gold-dark text-dark px-4 py-2 rounded-full text-sm font-bold uppercase tracking-wide shadow-lg hover:scale-110 hover:rotate-1 transition-all duration-300">Figma</span>
+                        <span class="bg-gradient-to-r from-gold to-gold-dark text-dark px-4 py-2 rounded-full text-sm font-bold uppercase tracking-wide shadow-lg hover:scale-110 hover:rotate-1 transition-all duration-300">Photoshop</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 bg-dark-secondary">
+        <div class="max-w-6xl mx-auto px-5">
+            <h2 class="text-4xl md:text-5xl font-black text-gold text-center mb-12 uppercase tracking-wider relative" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+                Featured Projects
+                <div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2 w-20 h-1 bg-gradient-to-r from-gold to-gold-dark rounded-full" style="box-shadow: 0 0 10px rgba(251, 191, 36, 0.5);"></div>
+            </h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-dark-tertiary to-slate-600 rounded-3xl overflow-hidden border-2 border-gold hover:-translate-y-4 transition-all duration-300 hover:shadow-2xl hover:shadow-gold/20 group">
+                    <div class="h-48 bg-gradient-to-br from-dark via-dark-secondary to-dark-tertiary flex items-center justify-center border-b-2 border-gold">
+                        <i class="fas fa-shopping-cart text-5xl text-gold" style="text-shadow: 0 0 20px rgba(251, 191, 36, 0.5);"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-black text-gold mb-3 uppercase tracking-wide">E-Commerce Platform</h3>
+                        <p class="text-slate-300 font-medium mb-4 leading-relaxed">A full-stack e-commerce solution built with React and Node.js, featuring real-time inventory management and secure payment processing.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gradient-to-r from-gold to-gold-dark text-dark px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide shadow-md">React</span>
+                            <span class="bg-gradient-to-r from-gold to-gold-dark text-dark px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide shadow-md">Node.js</span>
+                            <span class="bg-gradient-to-r from-gold to-gold-dark text-dark px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide shadow-md">MongoDB</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#" class="text-gold font-bold flex items-center gap-2 hover:text-gold-dark transition-all duration-300 hover:translate-x-1 uppercase tracking-wide text-sm">
+                                <i class="fas fa-external-link-alt"></i> Live Demo
+                            </a>
+                            <a href="#" class="text-gold font-bold flex items-center gap-2 hover:text-gold-dark transition-all duration-300 hover:translate-x-1 uppercase tracking-wide text-sm">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-dark-tertiary to-slate-600 rounded-3xl overflow-hidden border-2 border-gold hover:-translate-y-4 transition-all duration-300 hover:shadow-2xl hover:shadow-gold/20 group">
+                    <div class="h-48 bg-gradient-to-br from-dark via-dark-secondary to-dark-tertiary flex items-center justify-center border-b-2 border-gold">
+                        <i class="fas fa-mobile-alt text-5xl text-gold" style="text-shadow: 0 0 20px rgba(251, 191, 36, 0.5);"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-black text-gold mb-3 uppercase tracking-wide">Task Management App</h3>
+                        <p class="text-slate-300 font-medium mb-4 leading-relaxed">A collaborative task management application with real-time updates, team collaboration features, and intuitive drag-and-drop interface.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gradient-to-r from-gold to-gold-dark text-dark px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide shadow-md">Vue.js</span>
+                            <span class="bg-gradient-to-r from-gold to-gold-dark text-dark px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide shadow-md">Socket.io</span>
+                            <span class="bg-gradient-to-r from-gold to-gold-dark text-dark px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide shadow-md">PostgreSQL</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#" class="text-gold font-bold flex items-center gap-2 hover:text-gold-dark transition-all duration-300 hover:translate-x-1 uppercase tracking-wide text-sm">
+                                <i class="fas fa-external-link-alt"></i> Live Demo
+                            </a>
+                            <a href="#" class="text-gold font-bold flex items-center gap-2 hover:text-gold-dark transition-all duration-300 hover:translate-x-1 uppercase tracking-wide text-sm">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-dark-tertiary to-slate-600 rounded-3xl overflow-hidden border-2 border-gold hover:-translate-y-4 transition-all duration-300 hover:shadow-2xl hover:shadow-gold/20 group">
+                    <div class="h-48 bg-gradient-to-br from-dark via-dark-secondary to-dark-tertiary flex items-center justify-center border-b-2 border-gold">
+                        <i class="fas fa-chart-line text-5xl text-gold" style="text-shadow: 0 0 20px rgba(251, 191, 36, 0.5);"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-black text-gold mb-3 uppercase tracking-wide">Analytics Dashboard</h3>
+                        <p class="text-slate-300 font-medium mb-4 leading-relaxed">A comprehensive analytics dashboard with interactive charts, real-time data visualization, and customizable reporting features.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gradient-to-r from-gold to-gold-dark text-dark px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide shadow-md">React</span>
+                            <span class="bg-gradient-to-r from-gold to-gold-dark text-dark px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide shadow-md">D3.js</span>
+                            <span class="bg-gradient-to-r from-gold to-gold-dark text-dark px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide shadow-md">Python</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#" class="text-gold font-bold flex items-center gap-2 hover:text-gold-dark transition-all duration-300 hover:translate-x-1 uppercase tracking-wide text-sm">
+                                <i class="fas fa-external-link-alt"></i> Live Demo
+                            </a>
+                            <a href="#" class="text-gold font-bold flex items-center gap-2 hover:text-gold-dark transition-all duration-300 hover:translate-x-1 uppercase tracking-wide text-sm">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="py-24 bg-dark-secondary">
+        <div class="max-w-6xl mx-auto px-5">
+            <h2 class="text-4xl md:text-5xl font-black text-gold text-center mb-12 uppercase tracking-wider relative" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+                Certifications & Achievements
+                <div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2 w-20 h-1 bg-gradient-to-r from-gold to-gold-dark rounded-full" style="box-shadow: 0 0 10px rgba(251, 191, 36, 0.5);"></div>
+            </h2>
+            <div class="text-center mb-12">
+                <button id="viewCertificatesBtn" class="bg-gradient-to-r from-gold to-gold-dark text-dark font-bold px-8 py-4 rounded-full uppercase tracking-wide hover:from-gold-dark hover:to-orange-600 transform hover:-translate-y-1 transition-all duration-300 shadow-lg hover:shadow-gold/40 flex items-center justify-center gap-3 mx-auto">
+                    <i class="fas fa-certificate"></i>
+                    View All Certificates
+                </button>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Cybersecurity Certificates -->
+                <div class="bg-gradient-to-br from-dark-tertiary to-slate-600 p-8 rounded-3xl border-2 border-gold hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl hover:shadow-gold/20 relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-gold to-gold-dark"></div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-gold to-gold-dark rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-shield-alt text-2xl text-dark"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-black text-gold mb-2 uppercase tracking-wide">Cyber Security</h3>
+                        <p class="text-slate-300 font-semibold mb-1">Professional Certification</p>
+                        <p class="text-slate-400 font-medium mb-4">2024</p>
+                        <button onclick="viewCertificate('Cyber Security.png')" class="bg-gradient-to-r from-gold to-gold-dark text-dark px-4 py-2 rounded-lg font-bold hover:from-gold-dark hover:to-orange-600 transition-all duration-300 text-sm uppercase tracking-wide">
+                            View Certificate
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-dark-tertiary to-slate-600 p-8 rounded-3xl border-2 border-gold hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl hover:shadow-gold/20 relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-gold to-gold-dark"></div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-gold to-gold-dark rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-exclamation-triangle text-2xl text-dark"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-black text-gold mb-2 uppercase tracking-wide">Cyber Threat</h3>
+                        <p class="text-slate-300 font-semibold mb-1">Threat Analysis</p>
+                        <p class="text-slate-400 font-medium mb-4">2024</p>
+                        <button onclick="viewCertificate('Cert Cyber Threat.png')" class="bg-gradient-to-r from-gold to-gold-dark text-dark px-4 py-2 rounded-lg font-bold hover:from-gold-dark hover:to-orange-600 transition-all duration-300 text-sm uppercase tracking-wide">
+                            View Certificate
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Networking Certificates -->
+                <div class="bg-gradient-to-br from-dark-tertiary to-slate-600 p-8 rounded-3xl border-2 border-gold hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl hover:shadow-gold/20 relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-gold to-gold-dark"></div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-gold to-gold-dark rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-network-wired text-2xl text-dark"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-black text-gold mb-2 uppercase tracking-wide">Networking</h3>
+                        <p class="text-slate-300 font-semibold mb-1">Network Administration</p>
+                        <p class="text-slate-400 font-medium mb-4">2024</p>
+                        <button onclick="viewCertificate('Networking.png')" class="bg-gradient-to-r from-gold to-gold-dark text-dark px-4 py-2 rounded-lg font-bold hover:from-gold-dark hover:to-orange-600 transition-all duration-300 text-sm uppercase tracking-wide">
+                            View Certificate
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Computer Systems Certificates -->
+                <div class="bg-gradient-to-br from-dark-tertiary to-slate-600 p-8 rounded-3xl border-2 border-gold hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl hover:shadow-gold/20 relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-gold to-gold-dark"></div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-gold to-gold-dark rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-desktop text-2xl text-dark"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-black text-gold mb-2 uppercase tracking-wide">Installing & Configuring</h3>
+                        <p class="text-slate-300 font-semibold mb-1">Computer Systems</p>
+                        <p class="text-slate-400 font-medium mb-4">2024</p>
+                        <button onclick="viewCertificate('Installing and Configuring Computer Systems.png')" class="bg-gradient-to-r from-gold to-gold-dark text-dark px-4 py-2 rounded-lg font-bold hover:from-gold-dark hover:to-orange-600 transition-all duration-300 text-sm uppercase tracking-wide">
+                            View Certificate
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-dark-tertiary to-slate-600 p-8 rounded-3xl border-2 border-gold hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl hover:shadow-gold/20 relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-gold to-gold-dark"></div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-gold to-gold-dark rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-tools text-2xl text-dark"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-black text-gold mb-2 uppercase tracking-wide">Maintaining Systems</h3>
+                        <p class="text-slate-300 font-semibold mb-1">Computer & Networks</p>
+                        <p class="text-slate-400 font-medium mb-4">2024</p>
+                        <button onclick="viewCertificate('Maintaining Computer Systems and Networks.png')" class="bg-gradient-to-r from-gold to-gold-dark text-dark px-4 py-2 rounded-lg font-bold hover:from-gold-dark hover:to-orange-600 transition-all duration-300 text-sm uppercase tracking-wide">
+                            View Certificate
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-dark-tertiary to-slate-600 p-8 rounded-3xl border-2 border-gold hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl hover:shadow-gold/20 relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-gold to-gold-dark"></div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-gold to-gold-dark rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-server text-2xl text-dark"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-black text-gold mb-2 uppercase tracking-wide">Computer Server Setup</h3>
+                        <p class="text-slate-300 font-semibold mb-1">Server Administration</p>
+                        <p class="text-slate-400 font-medium mb-4">2024</p>
+                        <button onclick="viewCertificate('Setting Up Computer Server.png')" class="bg-gradient-to-r from-gold to-gold-dark text-dark px-4 py-2 rounded-lg font-bold hover:from-gold-dark hover:to-orange-600 transition-all duration-300 text-sm uppercase tracking-wide">
+                            View Certificate
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Web Development Certificates -->
+                <div class="bg-gradient-to-br from-dark-tertiary to-slate-600 p-8 rounded-3xl border-2 border-gold hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl hover:shadow-gold/20 relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-gold to-gold-dark"></div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-gold to-gold-dark rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-code text-2xl text-dark"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-black text-gold mb-2 uppercase tracking-wide">Introduction to CSS</h3>
+                        <p class="text-slate-300 font-semibold mb-1">Web Development</p>
+                        <p class="text-slate-400 font-medium mb-4">2024</p>
+                        <button onclick="viewCertificate('Introduction to CSS.png')" class="bg-gradient-to-r from-gold to-gold-dark text-dark px-4 py-2 rounded-lg font-bold hover:from-gold-dark hover:to-orange-600 transition-all duration-300 text-sm uppercase tracking-wide">
+                            View Certificate
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CCE102 Course -->
+                <div class="bg-gradient-to-br from-dark-tertiary to-slate-600 p-8 rounded-3xl border-2 border-gold hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl hover:shadow-gold/20 relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-gold to-gold-dark"></div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-gold to-gold-dark rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-graduation-cap text-2xl text-dark"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-black text-gold mb-2 uppercase tracking-wide">CCE102 Course</h3>
+                        <p class="text-slate-300 font-semibold mb-1">Computer Engineering</p>
+                        <p class="text-slate-400 font-medium mb-4">2024</p>
+                        <button onclick="viewCertificate('CCE102_Paz.png')" class="bg-gradient-to-r from-gold to-gold-dark text-dark px-4 py-2 rounded-lg font-bold hover:from-gold-dark hover:to-orange-600 transition-all duration-300 text-sm uppercase tracking-wide">
+                            View Certificate
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Google & Microsoft -->
+                <div class="bg-gradient-to-br from-dark-tertiary to-slate-600 p-8 rounded-3xl border-2 border-gold hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl hover:shadow-gold/20 relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-gold to-gold-dark"></div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-gold to-gold-dark rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                        <i class="fab fa-google text-2xl text-dark"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-black text-gold mb-2 uppercase tracking-wide">Google Certification</h3>
+                        <p class="text-slate-300 font-semibold mb-1">Professional Development</p>
+                        <p class="text-slate-400 font-medium mb-4">2024</p>
+                        <button onclick="viewCertificate('Google.jpg')" class="bg-gradient-to-r from-gold to-gold-dark text-dark px-4 py-2 rounded-lg font-bold hover:from-gold-dark hover:to-orange-600 transition-all duration-300 text-sm uppercase tracking-wide">
+                            View Certificate
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-dark-tertiary to-slate-600 p-8 rounded-3xl border-2 border-gold hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl hover:shadow-gold/20 relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-gold to-gold-dark"></div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-gold to-gold-dark rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                        <i class="fab fa-microsoft text-2xl text-dark"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-black text-gold mb-2 uppercase tracking-wide">Microsoft Certification</h3>
+                        <p class="text-slate-300 font-semibold mb-1">Professional Development</p>
+                        <p class="text-slate-400 font-medium mb-4">2024</p>
+                        <button onclick="viewCertificate('Microsoft.jpg')" class="bg-gradient-to-r from-gold to-gold-dark text-dark px-4 py-2 rounded-lg font-bold hover:from-gold-dark hover:to-orange-600 transition-all duration-300 text-sm uppercase tracking-wide">
+                            View Certificate
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates Modal -->
+    <div id="certificatesModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-gradient-to-br from-dark-secondary to-dark-tertiary rounded-3xl border-2 border-gold max-w-6xl w-full max-h-[90vh] overflow-hidden">
+            <div class="flex justify-between items-center p-6 border-b-2 border-gold">
+                <h3 class="text-3xl font-black text-gold uppercase tracking-wide">My Certificates & Badges</h3>
+                <button id="closeModalBtn" class="text-gold hover:text-gold-dark text-3xl font-bold transition-colors duration-300">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto max-h-[70vh]">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Cybersecurity Certificates -->
+                    <div class="space-y-4">
+                        <h4 class="text-xl font-bold text-gold mb-4 uppercase tracking-wide">Cybersecurity Certificates</h4>
+                        <div class="space-y-3">
+                            <div class="bg-gradient-to-r from-dark-tertiary to-slate-600 p-4 rounded-xl border border-gold/30 hover:border-gold transition-all duration-300">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h5 class="text-gold font-bold">Cyber Security</h5>
+                                        <p class="text-slate-300 text-sm">Professional Certification • 2024</p>
+                                    </div>
+                                    <button onclick="viewCertificate('Cyber Security.png')" class="bg-gold text-dark px-4 py-2 rounded-lg font-bold hover:bg-gold-dark transition-colors duration-300">
+                                        View
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="bg-gradient-to-r from-dark-tertiary to-slate-600 p-4 rounded-xl border border-gold/30 hover:border-gold transition-all duration-300">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h5 class="text-gold font-bold">Cyber Threat Analysis</h5>
+                                        <p class="text-slate-300 text-sm">Threat Analysis • 2024</p>
+                                    </div>
+                                    <button onclick="viewCertificate('Cert Cyber Threat.png')" class="bg-gold text-dark px-4 py-2 rounded-lg font-bold hover:bg-gold-dark transition-colors duration-300">
+                                        View
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Computer Systems Certificates -->
+                    <div class="space-y-4">
+                        <h4 class="text-xl font-bold text-gold mb-4 uppercase tracking-wide">Computer Systems</h4>
+                        <div class="space-y-3">
+                            <div class="bg-gradient-to-r from-dark-tertiary to-slate-600 p-4 rounded-xl border border-gold/30 hover:border-gold transition-all duration-300">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h5 class="text-gold font-bold">Networking</h5>
+                                        <p class="text-slate-300 text-sm">Network Administration • 2024</p>
+                                    </div>
+                                    <button onclick="viewCertificate('Networking.png')" class="bg-gold text-dark px-4 py-2 rounded-lg font-bold hover:bg-gold-dark transition-colors duration-300">
+                                        View
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="bg-gradient-to-r from-dark-tertiary to-slate-600 p-4 rounded-xl border border-gold/30 hover:border-gold transition-all duration-300">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h5 class="text-gold font-bold">Installing & Configuring</h5>
+                                        <p class="text-slate-300 text-sm">Computer Systems • 2024</p>
+                                    </div>
+                                    <button onclick="viewCertificate('Installing and Configuring Computer Systems.png')" class="bg-gold text-dark px-4 py-2 rounded-lg font-bold hover:bg-gold-dark transition-colors duration-300">
+                                        View
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="bg-gradient-to-r from-dark-tertiary to-slate-600 p-4 rounded-xl border border-gold/30 hover:border-gold transition-all duration-300">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h5 class="text-gold font-bold">Maintaining Systems</h5>
+                                        <p class="text-slate-300 text-sm">Computer & Networks • 2024</p>
+                                    </div>
+                                    <button onclick="viewCertificate('Maintaining Computer Systems and Networks.png')" class="bg-gold text-dark px-4 py-2 rounded-lg font-bold hover:bg-gold-dark transition-colors duration-300">
+                                        View
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="bg-gradient-to-r from-dark-tertiary to-slate-600 p-4 rounded-xl border border-gold/30 hover:border-gold transition-all duration-300">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h5 class="text-gold font-bold">Server Setup</h5>
+                                        <p class="text-slate-300 text-sm">Server Administration • 2024</p>
+                                    </div>
+                                    <button onclick="viewCertificate('Setting Up Computer Server.png')" class="bg-gold text-dark px-4 py-2 rounded-lg font-bold hover:bg-gold-dark transition-colors duration-300">
+                                        View
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Web Development & Course Certificates -->
+                    <div class="space-y-4">
+                        <h4 class="text-xl font-bold text-gold mb-4 uppercase tracking-wide">Web Development</h4>
+                        <div class="space-y-3">
+                            <div class="bg-gradient-to-r from-dark-tertiary to-slate-600 p-4 rounded-xl border border-gold/30 hover:border-gold transition-all duration-300">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h5 class="text-gold font-bold">Introduction to CSS</h5>
+                                        <p class="text-slate-300 text-sm">Web Development • 2024</p>
+                                    </div>
+                                    <button onclick="viewCertificate('Introduction to CSS.png')" class="bg-gold text-dark px-4 py-2 rounded-lg font-bold hover:bg-gold-dark transition-colors duration-300">
+                                        View
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="bg-gradient-to-r from-dark-tertiary to-slate-600 p-4 rounded-xl border border-gold/30 hover:border-gold transition-all duration-300">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h5 class="text-gold font-bold">CCE102 Course</h5>
+                                        <p class="text-slate-300 text-sm">Computer Engineering • 2024</p>
+                                    </div>
+                                    <button onclick="viewCertificate('CCE102_Paz.png')" class="bg-gold text-dark px-4 py-2 rounded-lg font-bold hover:bg-gold-dark transition-colors duration-300">
+                                        View
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Professional Certificates -->
+                    <div class="space-y-4">
+                        <h4 class="text-xl font-bold text-gold mb-4 uppercase tracking-wide">Professional</h4>
+                        <div class="space-y-3">
+                            <div class="bg-gradient-to-r from-dark-tertiary to-slate-600 p-4 rounded-xl border border-gold/30 hover:border-gold transition-all duration-300">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h5 class="text-gold font-bold">Google Certification</h5>
+                                        <p class="text-slate-300 text-sm">Professional Development • 2024</p>
+                                    </div>
+                                    <button onclick="viewCertificate('Google.jpg')" class="bg-gold text-dark px-4 py-2 rounded-lg font-bold hover:bg-gold-dark transition-colors duration-300">
+                                        View
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="bg-gradient-to-r from-dark-tertiary to-slate-600 p-4 rounded-xl border border-gold/30 hover:border-gold transition-all duration-300">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h5 class="text-gold font-bold">Microsoft Certification</h5>
+                                        <p class="text-slate-300 text-sm">Professional Development • 2024</p>
+                                    </div>
+                                    <button onclick="viewCertificate('Microsoft.jpg')" class="bg-gold text-dark px-4 py-2 rounded-lg font-bold hover:bg-gold-dark transition-colors duration-300">
+                                        View
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certificate Viewer Modal -->
+    <div id="certificateViewerModal" class="fixed inset-0 bg-black/90 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-gradient-to-br from-dark-secondary to-dark-tertiary rounded-3xl border-2 border-gold max-w-4xl w-full max-h-[90vh] overflow-hidden">
+            <div class="flex justify-between items-center p-6 border-b-2 border-gold">
+                <h3 class="text-2xl font-black text-gold uppercase tracking-wide" id="certificateTitle">Certificate Viewer</h3>
+                <button id="closeCertificateViewerBtn" class="text-gold hover:text-gold-dark text-3xl font-bold transition-colors duration-300">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="p-6 text-center">
+                <img id="certificateImage" src="" alt="Certificate" class="max-w-full max-h-[70vh] mx-auto rounded-lg shadow-2xl">
+                <div class="mt-4">
+                    <a id="downloadCertificate" href="" download class="bg-gradient-to-r from-gold to-gold-dark text-dark px-6 py-3 rounded-lg font-bold hover:from-gold-dark hover:to-orange-600 transition-all duration-300 inline-flex items-center gap-2">
+                        <i class="fas fa-download"></i>
+                        Download Certificate
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-dark">
+        <div class="max-w-6xl mx-auto px-5">
+            <h2 class="text-4xl md:text-5xl font-black text-gold text-center mb-12 uppercase tracking-wider relative" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+                Let's Work Together
+                <div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2 w-20 h-1 bg-gradient-to-r from-gold to-gold-dark rounded-full" style="box-shadow: 0 0 10px rgba(251, 191, 36, 0.5);"></div>
+            </h2>
+            <div class="text-center mb-16">
+                <p class="text-xl text-slate-300 font-medium max-w-2xl mx-auto leading-relaxed">
+                    Ready to bring your ideas to life? I'm always excited to work on challenging projects and collaborate with amazing people.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-16">
+                <div class="space-y-8">
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-6 p-6 bg-gradient-to-br from-dark-secondary to-dark-tertiary rounded-2xl border-2 border-slate-600 hover:border-gold transition-all duration-300 hover:translate-x-2 group">
+                            <div class="w-16 h-16 bg-gradient-to-br from-gold to-gold-dark rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                                <i class="fas fa-envelope text-2xl text-dark"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-black text-gold mb-1 uppercase tracking-wide">Email Me</h4>
+                                <p class="text-slate-300 font-semibold mb-1">cediecedrick15@email.com</p>
+                                <a href="mailto:john.smith@email.com" class="text-gold font-bold text-sm uppercase tracking-wide hover:text-gold-dark transition-colors duration-300">Send Email</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-6 p-6 bg-gradient-to-br from-dark-secondary to-dark-tertiary rounded-2xl border-2 border-slate-600 hover:border-gold transition-all duration-300 hover:translate-x-2 group">
+                            <div class="w-16 h-16 bg-gradient-to-br from-gold to-gold-dark rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                                <i class="fas fa-phone text-2xl text-dark"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-black text-gold mb-1 uppercase tracking-wide">Call Me</h4>
+                                <p class="text-slate-300 font-semibold mb-1">09562345275</p>
+                                <a href="tel:+15551234567" class="text-gold font-bold text-sm uppercase tracking-wide hover:text-gold-dark transition-colors duration-300">Call Now</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-6 p-6 bg-gradient-to-br from-dark-secondary to-dark-tertiary rounded-2xl border-2 border-slate-600 hover:border-gold transition-all duration-300 hover:translate-x-2 group">
+                            <div class="w-16 h-16 bg-gradient-to-br from-gold to-gold-dark rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                                <i class="fas fa-map-marker-alt text-2xl text-dark"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-black text-gold mb-1 uppercase tracking-wide">Location</h4>
+                                <p class="text-slate-300 font-semibold mb-1">Digos City</p>
+                                <a href="#" class="text-gold font-bold text-sm uppercase tracking-wide hover:text-gold-dark transition-colors duration-300">View Map</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <h4 class="text-2xl font-black text-gold mb-6 uppercase tracking-wide" style="text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);">Connect With Me</h4>
+                        <div class="grid grid-cols-2 gap-4">
+                            <a href="#" class="flex items-center gap-3 p-4 bg-gradient-to-br from-dark-tertiary to-slate-600 text-gold rounded-2xl border-2 border-gold hover:from-gold hover:to-gold-dark hover:text-dark transform hover:-translate-y-1 transition-all duration-300 font-bold uppercase tracking-wide text-sm shadow-lg hover:shadow-gold/40">
+                                <i class="fab fa-facebook text-lg"></i>
+                                <span>Facebook</span>
+                            </a>
+                            <a href="#" class="flex items-center gap-3 p-4 bg-gradient-to-br from-dark-tertiary to-slate-600 text-gold rounded-2xl border-2 border-gold hover:from-gold hover:to-gold-dark hover:text-dark transform hover:-translate-y-1 transition-all duration-300 font-bold uppercase tracking-wide text-sm shadow-lg hover:shadow-gold/40">
+                                <i class="fab fa-github text-lg"></i>
+                                <span>GitHub</span>
+                            </a>
+                            <a href="#" class="flex items-center gap-3 p-4 bg-gradient-to-br from-dark-tertiary to-slate-600 text-gold rounded-2xl border-2 border-gold hover:from-gold hover:to-gold-dark hover:text-dark transform hover:-translate-y-1 transition-all duration-300 font-bold uppercase tracking-wide text-sm shadow-lg hover:shadow-gold/40">
+                                <i class="fab fa-twitter text-lg"></i>
+                                <span>Twitter</span>
+                            </a>
+                            <a href="#" class="flex items-center gap-3 p-4 bg-gradient-to-br from-dark-tertiary to-slate-600 text-gold rounded-2xl border-2 border-gold hover:from-gold hover:to-gold-dark hover:text-dark transform hover:-translate-y-1 transition-all duration-300 font-bold uppercase tracking-wide text-sm shadow-lg hover:shadow-gold/40">
+                                <i class="fab fa-google text-lg"></i>
+                                <span>Google</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl font-black text-gold mb-8 text-center uppercase tracking-wide" style="text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);">Send Me a Message</h3>
+                    <form class="contact-form bg-gradient-to-br from-dark-secondary to-dark-tertiary p-8 rounded-3xl border-2 border-gold shadow-2xl">
+                        <div class="grid md:grid-cols-2 gap-4 mb-6">
+                            <div>
+                                <input type="text" id="name" name="name" placeholder="YOUR NAME" required class="w-full p-4 bg-dark text-slate-200 border-2 border-slate-600 rounded-xl font-semibold uppercase tracking-wide placeholder-slate-400 focus:border-gold focus:outline-none focus:shadow-lg focus:shadow-gold/30 transition-all duration-300">
+                            </div>
+                            <div>
+                                <input type="email" id="email" name="email" placeholder="YOUR EMAIL" required class="w-full p-4 bg-dark text-slate-200 border-2 border-slate-600 rounded-xl font-semibold uppercase tracking-wide placeholder-slate-400 focus:border-gold focus:outline-none focus:shadow-lg focus:shadow-gold/30 transition-all duration-300">
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <input type="text" id="subject" name="subject" placeholder="SUBJECT" required class="w-full p-4 bg-dark text-slate-200 border-2 border-slate-600 rounded-xl font-semibold uppercase tracking-wide placeholder-slate-400 focus:border-gold focus:outline-none focus:shadow-lg focus:shadow-gold/30 transition-all duration-300">
+                        </div>
+                        <div class="mb-8">
+                            <textarea id="message" name="message" placeholder="YOUR MESSAGE" rows="5" required class="w-full p-4 bg-dark text-slate-200 border-2 border-slate-600 rounded-xl font-semibold uppercase tracking-wide placeholder-slate-400 focus:border-gold focus:outline-none focus:shadow-lg focus:shadow-gold/30 transition-all duration-300 resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-gold to-gold-dark text-dark font-bold px-8 py-4 rounded-xl uppercase tracking-wide hover:from-gold-dark hover:to-orange-600 transform hover:-translate-y-1 transition-all duration-300 shadow-lg hover:shadow-gold/40 flex items-center justify-center gap-3">
+                            <i class="fas fa-paper-plane"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Letters Section -->
+    <section id="letters" class="py-24 bg-dark-secondary">
+        <div class="max-w-6xl mx-auto px-5">
+            <h2 class="text-4xl md:text-5xl font-black text-gold text-center mb-12 uppercase tracking-wider relative" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+                Application & Cover Letters
+                <div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2 w-20 h-1 bg-gradient-to-r from-gold to-gold-dark rounded-full" style="box-shadow: 0 0 10px rgba(251, 191, 36, 0.5);"></div>
+            </h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Application Letter Card -->
+                <div class="bg-gradient-to-br from-dark to-dark-tertiary p-8 rounded-3xl border-2 border-gold hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl hover:shadow-gold/20">
+                    <div class="flex items-center gap-4 mb-6">
+                        <i class="fas fa-file-alt text-4xl text-gold"></i>
+                        <h3 class="text-2xl font-black text-gold uppercase tracking-wide">Application Letter</h3>
+                    </div>
+                    <p class="text-slate-300 leading-relaxed mb-6">
+                        A professional application letter highlighting my qualifications, achievements, and commitment to excellence in software development and IT solutions.
+                    </p>
+                    <button onclick="viewApplicationLetter()" class="w-full bg-gradient-to-r from-gold to-gold-dark text-dark font-bold px-6 py-3 rounded-xl uppercase tracking-wide hover:from-gold-dark hover:to-orange-600 transform hover:-translate-y-1 transition-all duration-300 shadow-lg hover:shadow-gold/40 flex items-center justify-center gap-2">
+                        <i class="fas fa-file-word"></i>
+                        Open Letter
+                    </button>
+                </div>
+
+                <!-- Cover Letter Card -->
+                <div class="bg-gradient-to-br from-dark to-dark-tertiary p-8 rounded-3xl border-2 border-gold hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl hover:shadow-gold/20">
+                    <div class="flex items-center gap-4 mb-6">
+                        <i class="fas fa-envelope-open-text text-4xl text-gold"></i>
+                        <h3 class="text-2xl font-black text-gold uppercase tracking-wide">Cover Letter</h3>
+                    </div>
+                    <p class="text-slate-300 leading-relaxed mb-6">
+                        A compelling cover letter demonstrating my passion for technology, problem-solving skills, and eagerness to contribute to innovative projects and dynamic teams.
+                    </p>
+                    <button onclick="viewCoverLetter()" class="w-full bg-gradient-to-r from-gold to-gold-dark text-dark font-bold px-6 py-3 rounded-xl uppercase tracking-wide hover:from-gold-dark hover:to-orange-600 transform hover:-translate-y-1 transition-all duration-300 shadow-lg hover:shadow-gold/40 flex items-center justify-center gap-2">
+                        <i class="fas fa-file-word"></i>
+                        Open Letter
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Letter Viewer Modal -->
+    <div id="letterModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+        <div class="bg-dark-secondary border-2 border-gold rounded-3xl max-w-5xl w-full max-h-[90vh] overflow-hidden flex flex-col relative">
+            <button onclick="closeLetter()" class="absolute top-4 right-4 text-gold hover:text-gold-dark text-3xl transition-all duration-300 z-10 bg-dark-secondary p-2 rounded-full">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="letterContent" class="flex-1 overflow-auto bg-white">
+                <!-- Document will be embedded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-gold text-center py-8 border-t-2 border-gold font-semibold uppercase tracking-wide">
+        <div class="max-w-6xl mx-auto px-5">
+            <p>&copy; 2024 Paul Cedrick Paz. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <style>
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        .animate-fade-in-left {
+            animation: fadeInLeft 1s ease-out;
+        }
+        
+        .animate-fade-in-right {
+            animation: fadeInRight 1s ease-out;
+        }
+        
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #fbbf24, #f59e0b);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .hamburger.active .bar:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        
+        .hamburger.active .bar:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active .bar:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+    </style>
+</body>
+</html>
